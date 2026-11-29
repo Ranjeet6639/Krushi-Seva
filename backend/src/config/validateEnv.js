@@ -44,8 +44,8 @@ export function checkEnv(env = process.env) {
     warnings.push("OPENROUTER_API_KEY is not set: Sick Crop Detector and What to Grow will use fallbacks or fail");
   }
 
-  if (env.ALLOW_DEV_OTP !== "true" && (!env.EMAIL_USER || !env.EMAIL_PASS)) {
-    warnings.push("EMAIL_USER / EMAIL_PASS are not set and ALLOW_DEV_OTP is off: OTP and password-reset emails cannot be sent");
+  if (env.ALLOW_DEV_OTP !== "true" && !env.RESEND_API_KEY) {
+    warnings.push("RESEND_API_KEY is not set and ALLOW_DEV_OTP is off: OTP and password-reset emails cannot be sent");
   }
 
   if (env.ALLOW_DEV_OTP === "true" && isProd) {

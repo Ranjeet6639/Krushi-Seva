@@ -136,7 +136,7 @@ r = await req("PATCH", "/api/offers/bad-id", FT, { status: "Accepted" }); ok("ba
 
 // --- item 1: OTP
 const body = { mobile: "9876543210", role: "farmer", email: "a@b.com" };
-delete process.env.EMAIL_USER; delete process.env.EMAIL_PASS; delete process.env.ALLOW_DEV_OTP;
+delete process.env.RESEND_API_KEY; delete process.env.ALLOW_DEV_OTP;
 r = await req("POST", "/api/auth/otp/send", null, body); ok("prod, no email config -> 502", r.s === 502, JSON.stringify(r));
 ok("prod response never contains devOtp", !("devOtp" in (r.j || {})));
 process.env.ALLOW_DEV_OTP = "true";
@@ -366,7 +366,7 @@ const { parsePagination, buildPagination } = await import(root + "utils/paginati
 const sleep = (ms) => new Promise((res) => setTimeout(res, ms));
 
 // ---- #32 environment checks ----
-const goodEnv = { MONGODB_URI: "mongodb://x", JWT_SECRET: "a".repeat(48), CLIENT_URL: "https://a.com", NODE_ENV: "production", FIREBASE_SERVICE_ACCOUNT_KEY: JSON.stringify({ private_key: "k", client_email: "e" }), CLOUDINARY_CLOUD_NAME: "c", CLOUDINARY_API_KEY: "k", CLOUDINARY_API_SECRET: "s", OPENROUTER_API_KEY: "o", EMAIL_USER: "u", EMAIL_PASS: "p" };
+const goodEnv = { MONGODB_URI: "mongodb://x", JWT_SECRET: "a".repeat(48), CLIENT_URL: "https://a.com", NODE_ENV: "production", FIREBASE_SERVICE_ACCOUNT_KEY: JSON.stringify({ private_key: "k", client_email: "e" }), CLOUDINARY_CLOUD_NAME: "c", CLOUDINARY_API_KEY: "k", CLOUDINARY_API_SECRET: "s", OPENROUTER_API_KEY: "o", RESEND_API_KEY: "re_x" };
 { let e = checkEnv(goodEnv); ok("env: complete settings -> no problems or warnings", e.problems.length === 0 && e.warnings.length === 0, JSON.stringify(e));
   e = checkEnv({}); ok("env: empty settings -> names every missing required setting", ["MONGODB_URI", "JWT_SECRET", "FIREBASE_SERVICE_ACCOUNT_KEY"].every((n) => e.problems.some((x) => x.includes(n))), JSON.stringify(e));
   e = checkEnv({ ...goodEnv, FIREBASE_SERVICE_ACCOUNT_KEY: "{not json" }); ok("env: Firebase key that isn't JSON -> problem", e.problems.some((x) => /valid JSON/.test(x)));
@@ -376,8 +376,8 @@ const goodEnv = { MONGODB_URI: "mongodb://x", JWT_SECRET: "a".repeat(48), CLIENT
   e = checkEnv({ ...goodEnv, JWT_SECRET: "short" }); ok("env: short JWT_SECRET -> warning", e.problems.length === 0 && e.warnings.some((x) => /JWT_SECRET/.test(x)));
   e = checkEnv({ ...goodEnv, JWT_SECRET: 'generate_with__node -e "console.log(1)"' }); ok("env: placeholder JWT_SECRET -> warning", e.warnings.some((x) => /placeholder/.test(x)));
   e = checkEnv({ ...goodEnv, ALLOW_DEV_OTP: "true" }); ok("env: demo OTP in production -> loud warning", e.warnings.some((x) => /demo OTP mode is ON/.test(x)));
-  e = checkEnv({ ...goodEnv, EMAIL_USER: undefined }); ok("env: no email settings and no demo mode -> warning", e.warnings.some((x) => /EMAIL_USER/.test(x)));
-  e = checkEnv({ ...goodEnv, EMAIL_USER: undefined, ALLOW_DEV_OTP: "true" }); ok("env: no email settings but demo mode -> no email warning", !e.warnings.some((x) => /EMAIL_USER/.test(x))); }
+  e = checkEnv({ ...goodEnv, RESEND_API_KEY: undefined }); ok("env: no email settings and no demo mode -> warning", e.warnings.some((x) => /RESEND_API_KEY/.test(x)));
+  e = checkEnv({ ...goodEnv, RESEND_API_KEY: undefined, ALLOW_DEV_OTP: "true" }); ok("env: no email settings but demo mode -> no email warning", !e.warnings.some((x) => /RESEND_API_KEY/.test(x))); }
 
 // ---- #25 CORS ----
 { const c = buildCorsOptions("https://krushi-seva.vercel.app/, https://krushi-seva-*.vercel.app");

@@ -4,7 +4,7 @@ import crypto from "crypto";
 import { OtpVerification } from "../models/OtpVerification.js";
 import { User } from "../models/User.js";
 import jwt from "jsonwebtoken";
-import { sendEmail } from "../utils/sendEmail.js";
+import { sendEmail, isEmailConfigured } from "../utils/sendEmail.js";
 import { escapeHtml } from "../utils/html.js";
 import {
   isRealMobile,
@@ -190,7 +190,7 @@ export async function sendOtp(req, res, next) {
     let delivered = false;
 
     // In demo mode nothing is emailed (also avoids waiting on blocked SMTP on Render)
-    if (!isDevOtpAllowed() && process.env.EMAIL_USER && process.env.EMAIL_PASS) {
+    if (!isDevOtpAllowed() && isEmailConfigured()) {
       try {
         const minutes = Number(process.env.OTP_EXPIRY_MINUTES || 10);
         await sendEmail({

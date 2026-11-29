@@ -9,7 +9,6 @@
     "test": "node --test"
   },
   "dependencies": {
-    "@google/generative-ai": "^0.24.1",
     "bcryptjs": "^3.0.2",
     "cloudinary": "^2.10.0",
     "cors": "^2.8.5",
@@ -21,7 +20,6 @@
     "jsonwebtoken": "^9.0.3",
     "mongoose": "^8.19.1",
     "multer": "^2.1.1",
-    "nodemailer": "^10.4.0",
     "zod": "^4.6.7"
   },
   "engines": {
