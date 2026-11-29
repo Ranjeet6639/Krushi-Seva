@@ -102,25 +102,25 @@ function App() {
 
         {/* Farmer protected routes — redirects to /login if not logged in */}
         <Route path="/farmerdashboard" element={
-          <ProtectedRoute><FarmerDashboard /></ProtectedRoute>
+          <ProtectedRoute requiredRole="farmer"><FarmerDashboard /></ProtectedRoute>
         } />
         <Route path="/farmerlogout" element={
-          <ProtectedRoute><FarmerLogout /></ProtectedRoute>
+          <ProtectedRoute requiredRole="farmer"><FarmerLogout /></ProtectedRoute>
         } />
         <Route path="/sickcrop" element={
-          <ProtectedRoute><SickCrop /></ProtectedRoute>
+          <ProtectedRoute requiredRole="farmer"><SickCrop /></ProtectedRoute>
         } />
         <Route path="/sellmyharvest" element={
-          <ProtectedRoute><SellMyHarvest /></ProtectedRoute>
+          <ProtectedRoute requiredRole="farmer"><SellMyHarvest /></ProtectedRoute>
         } />
         <Route path="/listcrop" element={
-          <ProtectedRoute><ListCrop /></ProtectedRoute>
+          <ProtectedRoute requiredRole="farmer"><ListCrop /></ProtectedRoute>
         } />
         <Route path="/offersreceived" element={
-          <ProtectedRoute><OffersReceived /></ProtectedRoute>
+          <ProtectedRoute requiredRole="farmer"><OffersReceived /></ProtectedRoute>
         } />
         <Route path="/whattogrow" element={
-          <ProtectedRoute><WhatToGrow /></ProtectedRoute>
+          <ProtectedRoute requiredRole="farmer"><WhatToGrow /></ProtectedRoute>
         } />
        <Route path="/editprofile" element={
        <ProtectedRoute><EditProfile /></ProtectedRoute>
@@ -128,16 +128,16 @@ function App() {
 
         {/* Trader protected routes — redirects to /login if not logged in */}
         <Route path="/Trader/TraderDashboard" element={
-          <ProtectedRoute><TraderDashboard /></ProtectedRoute>
+          <ProtectedRoute requiredRole="trader"><TraderDashboard /></ProtectedRoute>
         } />
         <Route path="/Trader/TraderLogout" element={
-          <ProtectedRoute><TraderLogout /></ProtectedRoute>
+          <ProtectedRoute requiredRole="trader"><TraderLogout /></ProtectedRoute>
         } />
         <Route path="/Trader/TraderProfile" element={
-          <ProtectedRoute><TraderProfile /></ProtectedRoute>
+          <ProtectedRoute requiredRole="trader"><TraderProfile /></ProtectedRoute>
         } />
         <Route path="/Trader/BuyCrops" element={
-          <ProtectedRoute><TraderBuyCrops /></ProtectedRoute>
+          <ProtectedRoute requiredRole="trader"><TraderBuyCrops /></ProtectedRoute>
         } />
       </Routes>
       
