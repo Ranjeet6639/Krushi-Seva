@@ -1,28 +1,25 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import api from "../lib/api";
+import { getStoredUser } from "../lib/session";
 import "./OffersReceived.css";
 
 function OffersReceived() {
   const navigate = useNavigate();
+  const [currentUser]                    = useState(() => getStoredUser());
   const [offers, setOffers]               = useState([]);
-  const [loading, setLoading]             = useState(true);
+  const [loading, setLoading]             = useState(() => !!currentUser?.userCode);
   const [selectedOffer, setSelectedOffer] = useState(null);
   const [error, setError]                 = useState("");
 
-  const currentUser = JSON.parse(localStorage.getItem("currentUser") || "null");
-
   useEffect(() => {
-    if (!currentUser?.userCode) {
-      setLoading(false);
-      return;
-    }
+    if (!currentUser?.userCode) return;
 
     api.get(`/offers/farmer/${currentUser.userCode}`)
       .then(r => setOffers(r.data.offers || []))
       .catch(() => setError("Failed to load offers."))
       .finally(() => setLoading(false));
-  }, []);
+  }, [currentUser]);
 
   const updateStatus = async (offerId, status) => {
     try {

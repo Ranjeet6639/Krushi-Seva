@@ -5,13 +5,14 @@ import whatToGrow from "../assets/what-to-grow.jpg";
 import sickCrops from "../assets/sick-crops.jpg";
 import sellHarvest from "../assets/sell-harvest.jpg";
 import api from "../lib/api";
+import { getStoredUser } from "../lib/session";
 
 function FarmerDashboard() {
   const [crops, setCrops] = useState([]);
   const navigate = useNavigate();
   const [showAccount, setShowAccount] = useState(false);
   const [slide, setSlide] = useState(0);
-  const [currentUser, setCurrentUser] = useState(null);
+  const [currentUser] = useState(() => getStoredUser());
   const [offers, setOffers] = useState([]);
 
   const advice = [
@@ -39,14 +40,6 @@ function FarmerDashboard() {
     }, 5000);
     return () => clearInterval(timer);
   }, [advice.length]);
-
-  // Load current user from localStorage
-  useEffect(() => {
-    const storedUser = localStorage.getItem("currentUser");
-    if (storedUser) {
-      setCurrentUser(JSON.parse(storedUser));
-    }
-  }, []);
 
   // Fetch real crops from API — interceptor handles the token automatically
   useEffect(() => {

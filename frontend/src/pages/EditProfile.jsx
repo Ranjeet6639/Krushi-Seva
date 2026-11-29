@@ -57,7 +57,7 @@ function EditProfile() {
       taluka:   user.profile?.taluka  || "",
       ration:   user.profile?.ration  || ""
     });
-  }, []);
+  }, [navigate]);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -120,7 +120,7 @@ function EditProfile() {
     setVerifyLoading(true);
 
     try {
-      const response = await api.post("/auth/otp/verify", {
+      await api.post("/auth/otp/verify", {
         mobile: form.mobile,
         role,
         otp

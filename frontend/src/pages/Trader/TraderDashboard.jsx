@@ -1,19 +1,15 @@
 import "./TraderDashboard.css";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import BuyCrops from "./BuyCrops";
 import TraderProfile from "./TraderProfile";
 import TraderOffers from "./TraderOffers";
+import { getStoredUser } from "../../lib/session";
 
 function TraderDashboard() {
   const [activePage, setActivePage] = useState("buy");
-  const [currentUser, setCurrentUser] = useState(null);
+  const [currentUser] = useState(() => getStoredUser());
   const navigate = useNavigate();
-
-  useEffect(() => {
-    const storedUser = localStorage.getItem("currentUser");
-    if (storedUser) setCurrentUser(JSON.parse(storedUser));
-  }, []);
 
   const displayName = currentUser?.name || "Trader";
   const displayLocation = currentUser?.district || currentUser?.state || "Location not added";

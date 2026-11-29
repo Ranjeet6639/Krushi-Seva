@@ -1,15 +1,11 @@
 import "./TraderProfile.css";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { getStoredUser } from "../../lib/session";
 
 function TraderProfile() {
-  const [profile, setProfile] = useState(null);
+  const [profile] = useState(() => getStoredUser());
   const navigate = useNavigate();
-
-  useEffect(() => {
-    const storedUser = localStorage.getItem("currentUser");
-    if (storedUser) setProfile(JSON.parse(storedUser));
-  }, []);
 
   if (!profile) {
     return (
