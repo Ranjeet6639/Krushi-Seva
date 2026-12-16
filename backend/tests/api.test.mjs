@@ -25,6 +25,7 @@ const { Crop } = await import(root + "models/Crop.js");
 const { Offer } = await import(root + "models/Offer.js");
 const { User } = await import(root + "models/User.js");
 const { OtpVerification } = await import(root + "models/OtpVerification.js");
+const { generateToken } = await import(root + "controllers/authController.js");
 const { looksLikeImage } = await import(root + "config/cloudinary.js");
 const app = (await import(root + "app.js")).default;
 
@@ -44,12 +45,13 @@ globalThis.fetch = async (url, opts) => {
 const farmer = { _id: "f1", userCode: "FR-111", role: "farmer", name: "Ram", mobile: "9999999999", address: "Pune", profile: { village: "Hadapsar" } };
 const trader = { _id: "t1", userCode: "TR-222", role: "trader", name: "Shyam", mobile: "8888888888", email: "s@x.com", address: "Mumbai" };
 const tok = (u) => jwt.sign({ id: u._id, role: u.role, userCode: u.userCode }, "test-secret");
-const FT = tok(farmer), TT = tok(trader);
+const admin = { _id: "a1", userCode: "AD-000001", role: "admin", name: "Boss" };
+const FT = tok(farmer), TT = tok(trader), AT = tok(admin);
 
 const calls = {};
 const chain = (v, rec) => ({ select(a) { if (rec) calls[rec] = a; return this; }, sort() { return this; }, skip(n) { calls.skip = n; return this; }, limit(n) { calls.limit = n; return this; }, lean() { return Promise.resolve(v); }, then(r, j) { return Promise.resolve(v).then(r, j); } });
 let currentFarmer = farmer; let currentTrader = trader;
-User.findById = (id) => chain(id === "f1" ? currentFarmer : id === "t1" ? currentTrader : id === "f2" ? { _id: "f2", userCode: "FR-333", role: "farmer" } : null);
+User.findById = (id) => chain(id === "f1" ? currentFarmer : id === "t1" ? currentTrader : id === "f2" ? { _id: "f2", userCode: "FR-333", role: "farmer" } : id === "a1" ? admin : null);
 User.find = () => chain([farmer], "userFindSelect");
 Crop.find = (f) => { calls.cropFilter = f; return chain([{ name: "Tomato" }], "cropSelect"); };
 Crop.countDocuments = async () => 25;
@@ -499,6 +501,72 @@ ok("indexes: Crop by farmer and by status", hasIndex(Crop, { farmerId: 1, create
 ok("indexes: Offer by farmer, trader and crop", hasIndex(Offer, { farmerId: 1, createdAt: -1 }) && hasIndex(Offer, { traderId: 1, createdAt: -1 }) && hasIndex(Offer, { cropId: 1, status: 1 }));
 ok("indexes: User by firebaseUid and reset token", hasIndex(User, { firebaseUid: 1 }) && hasIndex(User, { resetPasswordToken: 1 }));
 ok("indexes: OTP by mobile+role and by email", hasIndex(OtpVerification, { mobile: 1, role: 1 }) && hasIndex(OtpVerification, { email: 1 }));
+
+
+// ---- ADMIN role ----
+{ const origFind = User.find, origCount = User.countDocuments, origById = User.findById, origOne = User.findOne;
+  let seenFilter = null;
+  const rawUser = { _id: "u1", role: "farmer", userCode: "FR-111", name: "Ram", mobile: "9999999999", email: "r@x.com", address: "Pune", hasPassword: true, phoneVerifiedAt: new Date(), profile: { village: "Hadapsar", ration: "RC123456789" }, createdAt: new Date() };
+  User.find = (f) => { seenFilter = f; return chain([rawUser], "adminUserSelect"); };
+  User.countDocuments = async () => 3;
+
+  // who may enter
+  r = await req("GET", "/api/admin/stats"); ok("admin: stats without login -> 401", r.s === 401);
+  r = await req("GET", "/api/admin/stats", FT); ok("admin: farmer blocked -> 403", r.s === 403);
+  r = await req("GET", "/api/admin/users", TT); ok("admin: trader blocked from users -> 403", r.s === 403);
+  r = await req("GET", "/api/admin/crops", FT); ok("admin: farmer blocked from crops -> 403", r.s === 403);
+  r = await req("GET", "/api/admin/offers", TT); ok("admin: trader blocked from offers -> 403", r.s === 403);
+  r = await req("GET", "/api/admin/users/" + OID, FT); ok("admin: farmer blocked from user details -> 403", r.s === 403);
+  r = await req("GET", "/api/admin/stats", AT); ok("admin: stats -> 200 with totals", r.s === 200 && r.j.users.total === 6 && r.j.crops.total === 50 && r.j.offers.total === 6, JSON.stringify(r));
+
+  // user list
+  r = await req("GET", "/api/admin/users", AT);
+  ok("admin: users list -> 200", r.s === 200 && r.j.users.length === 1 && r.j.pagination.total === 3, JSON.stringify(r));
+  ok("admin: list asks only for allow-listed fields (no passwordHash/tokens)", typeof calls.adminUserSelect === "string" && !/passwordHash|resetPassword|tokenVersion|firebaseUid/.test(calls.adminUserSelect), calls.adminUserSelect);
+  ok("admin: response has no secret fields", !JSON.stringify(r.j).match(/passwordHash|resetPasswordToken|tokenVersion|firebaseUid/));
+  ok("admin: ration card number is masked", r.j.users[0].rationCard === "*******6789", r.j.users[0].rationCard);
+  ok("admin: list never includes admin accounts", JSON.stringify(seenFilter.role) === JSON.stringify({ $in: ["farmer", "trader"] }), JSON.stringify(seenFilter));
+  r = await req("GET", "/api/admin/users?role=admin", AT); ok("admin: role=admin filter ignored", JSON.stringify(seenFilter.role) === JSON.stringify({ $in: ["farmer", "trader"] }));
+  r = await req("GET", "/api/admin/users?role=trader", AT); ok("admin: role=trader filter applied", seenFilter.role === "trader");
+  r = await req("GET", "/api/admin/users?q=" + encodeURIComponent("a.*(b"), AT);
+  ok("admin: search text is escaped, not used as a regex", r.s === 200 && seenFilter.$or[0].name.source === "a\\.\\*\\(b", seenFilter.$or?.[0]?.name?.source);
+  r = await req("GET", "/api/admin/users?limit=9999", AT); ok("admin: limit capped at 100", calls.limit === 100, String(calls.limit));
+
+  // one user's details
+  r = await req("GET", "/api/admin/users/not-an-id", AT); ok("admin: bad user id -> 400", r.s === 400);
+  User.findById = (id) => (id === OID ? chain(null) : origById(id));
+  r = await req("GET", "/api/admin/users/" + OID, AT); ok("admin: unknown user -> 404", r.s === 404);
+  User.findById = (id) => (id === OID ? chain({ ...rawUser, role: "admin" }) : origById(id));
+  r = await req("GET", "/api/admin/users/" + OID, AT); ok("admin: other admin accounts are not viewable -> 404", r.s === 404);
+  User.findById = (id) => (id === OID ? chain(rawUser) : origById(id));
+  r = await req("GET", "/api/admin/users/" + OID, AT);
+  ok("admin: farmer details -> 200 with crops and offers", r.s === 200 && r.j.user.name === "Ram" && Array.isArray(r.j.crops) && Array.isArray(r.j.offers), JSON.stringify(r).slice(0, 200));
+  ok("admin: farmer's crops are looked up by farmer code", calls.cropFilter?.farmerId === "FR-111", JSON.stringify(calls.cropFilter));
+  User.findById = origById; User.find = origFind; User.countDocuments = origCount;
+
+  // lists of crops and offers
+  r = await req("GET", "/api/admin/crops?status=Sold&q=tom", AT); ok("admin: crops list -> 200", r.s === 200 && Array.isArray(r.j.crops), JSON.stringify(r));
+  ok("admin: crops status filter applied", calls.cropFilter?.status === "Sold", JSON.stringify(calls.cropFilter));
+  r = await req("GET", "/api/admin/crops?status=Hacked", AT); ok("admin: unknown crop status ignored", !("status" in (calls.cropFilter || {})));
+  r = await req("GET", "/api/admin/offers?status=Pending", AT); ok("admin: offers list -> 200", r.s === 200 && Array.isArray(r.j.offers), JSON.stringify(r));
+
+  // login / registration rules for the new role
+  User.findOne = async () => null;
+  r = await req("POST", "/api/auth/login", null, { email: "boss@x.com", password: "whatever1", role: "admin" });
+  ok("admin: login accepts role=admin (wrong password -> 401, not 400)", r.s === 401, JSON.stringify(r));
+  r = await req("POST", "/api/auth/otp/send", null, { mobile: "9999999999", role: "admin", email: "boss@x.com" });
+  ok("admin: cannot register as admin (OTP send -> 400)", r.s === 400, JSON.stringify(r));
+  r = await req("POST", "/api/auth/forgot-password", null, { email: "boss@x.com", role: "admin" });
+  ok("admin: no email password-reset for admin -> 400", r.s === 400, JSON.stringify(r));
+  User.findOne = origOne;
+
+  // admin tokens are short-lived, others keep the normal lifetime
+  const at = jwt.decode(generateToken({ _id: "a1", role: "admin", userCode: "AD-1", tokenVersion: 0 }));
+  const ft = jwt.decode(generateToken({ _id: "f1", role: "farmer", userCode: "FR-1", tokenVersion: 0 }));
+  ok("admin: token lasts 12 hours", at.exp - at.iat === 12 * 3600, String(at.exp - at.iat));
+  ok("admin: farmer token still lasts 7 days", ft.exp - ft.iat === 7 * 24 * 3600, String(ft.exp - ft.iat));
+  ok("admin: user code prefix is AD-", /^AD-\d{6}$/.test(await (async () => { const o = User.findOne; User.findOne = async () => null; const c = await (await import(root + "controllers/authController.js")).generateUniqueUserCode("admin"); User.findOne = o; return c; })()));
+}
 
 // rate limits (#8) -- run these last because they use up counters
 { let first429 = 0, lastMsg = "";

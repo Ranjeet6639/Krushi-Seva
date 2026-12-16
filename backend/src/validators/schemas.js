@@ -8,11 +8,14 @@ import { getPasswordProblem } from "../utils/passwordRules.js";
 */
 
 export const ROLES = ["farmer", "trader"];
+// admins can LOG IN but can never register, reset by email or use social login
+export const LOGIN_ROLES = [...ROLES, "admin"];
 export const CROP_CATEGORIES = ["Vegetable", "Fruit", "Grains", "Pulses"];
 
 /* ---------- small building blocks ---------- */
 
 const role = z.enum(ROLES, { error: "Invalid role" });
+const loginRole = z.enum(LOGIN_ROLES, { error: "Invalid role" });
 
 const reqStr = (label, max = 100) =>
   z
@@ -93,7 +96,7 @@ export const loginSchema = z.object({
     .string({ error: "Password is required" })
     .min(1, "Password is required")
     .max(128, "Password is too long"),
-  role
+  role: loginRole
 });
 
 export const forgotPasswordSchema = z.object({ email, role });

@@ -22,6 +22,8 @@ import TraderLogout from "./pages/Trader/TraderLogout";
 import TraderProfile from "./pages/Trader/TraderProfile";
 import TraderBuyCrops from "./pages/Trader/BuyCrops";
 import EditProfile from "./pages/EditProfile";
+import AdminLogin from "./pages/Admin/AdminLogin";
+import AdminDashboard from "./pages/Admin/AdminDashboard";
 import GoogleTranslate from "./components/GoogleTranslate";
 
 function Home() {
@@ -99,6 +101,8 @@ function App() {
         <Route path="/reset-password/:token" element={<ResetPassword />} />
         <Route path="/Trader/TraderLogin" element={<TraderLogin />} />
         <Route path="/Trader/TraderRegister" element={<TraderRegister />} />
+        {/* Admin sign-in is not linked anywhere on the public site */}
+        <Route path="/admin/login" element={<AdminLogin />} />
 
         {/* Farmer protected routes — redirects to /login if not logged in */}
         <Route path="/farmerdashboard" element={
@@ -125,6 +129,11 @@ function App() {
        <Route path="/editprofile" element={
        <ProtectedRoute><EditProfile /></ProtectedRoute>
        } />
+
+        {/* Admin protected route — backend also checks role "admin" on every /api/admin call */}
+        <Route path="/admin" element={
+          <ProtectedRoute requiredRole="admin"><AdminDashboard /></ProtectedRoute>
+        } />
 
         {/* Trader protected routes — redirects to /login if not logged in */}
         <Route path="/Trader/TraderDashboard" element={

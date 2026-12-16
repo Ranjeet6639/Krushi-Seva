@@ -23,9 +23,15 @@ api.interceptors.response.use(
     // not log the user out and reload the page.
     const isAuthCall = error.config?.url?.startsWith("/auth/");
     if (error.response?.status === 401 && !isAuthCall) {
+      let wasAdmin = false;
+      try {
+        wasAdmin = JSON.parse(localStorage.getItem("currentUser") || "null")?.role === "admin";
+      } catch {
+        wasAdmin = false;
+      }
       localStorage.removeItem("token");
       localStorage.removeItem("currentUser");
-      window.location.href = "/login";
+      window.location.href = wasAdmin ? "/admin/login" : "/login";
     }
     return Promise.reject(error);
   }

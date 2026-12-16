@@ -4,7 +4,8 @@ const userSchema = new mongoose.Schema(
   {
     role: {
       type: String,
-      enum: ["farmer", "trader"],
+      // "admin" accounts are never created through public registration (see scripts/createAdmin.js)
+      enum: ["farmer", "trader", "admin"],
       required: true,
     },
 

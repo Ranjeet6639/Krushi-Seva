@@ -65,7 +65,11 @@ export function generateToken(user) {
     },
     process.env.JWT_SECRET,
     {
-      expiresIn: process.env.JWT_EXPIRES_IN || "7d"
+      // admin sessions are short: they can see everyone's data
+      expiresIn:
+        user.role === "admin"
+          ? process.env.ADMIN_JWT_EXPIRES_IN || "12h"
+          : process.env.JWT_EXPIRES_IN || "7d"
     }
   );
 }
@@ -89,7 +93,7 @@ function buildProfilePayload(role, body) {
 }
 
 function getUserPrefix(role) {
-  return role === "farmer" ? "FR" : "TR";
+  return { farmer: "FR", trader: "TR", admin: "AD" }[role] || "US";
 }
 
 export async function generateUniqueUserCode(role) {
