@@ -1,0 +1,256 @@
+28514ee2 2026-12-16 Remove unused CSS file, update HTML structure and assets, and replace favicon
+85ab3c95 2026-12-16 feat: update README and add licensing information; remove unused assets
+2c3c50ab 2026-12-16 feat: add admin role with login, dashboard, and restricted access
+c55237e7 2026-11-29 feat: refactor user state management to utilize getStoredUser utility across multiple components
+fd1a6e3c 2026-11-29 feat: enhance ProtectedRoute to require user roles and add getStoredUser utility
+9e6c012e 2026-11-29 feat: refactor email sending to use Resend API and update environment checks
+7a85b5f5 2026-11-13 feat(GoogleTranslate): implement toggle functionality and improve styles for language switcher
+02c85646 2026-11-13 feat(GoogleTranslate): change layout to horizontal for better display
+1729373c 2026-11-13 feat(TraderDashboard): update logo div to prevent translation
+351c8158 2026-11-13 feat(ListCrop): update logo div to prevent translation
+bc81a2c4 2026-11-13 feat(SellMyHarvest): update logo div to prevent translation
+53e29e93 2026-11-13 feat(SickCrop): update logo div to prevent translation and remove language button
+1990a705 2026-11-13 feat(WhatToGrow): update logo div to prevent translation and remove language button
+d47fa6d2 2026-11-13 feat(Header): update logo div to prevent translation and remove language button
+16b4b4b6 2026-11-13 feat(GoogleTranslate): integrate global language switcher component in Home
+43df1d40 2026-11-13 feat(GoogleTranslate): add CSS for floating language switcher with responsive design
+9fea00bb 2026-11-13 Merge branch 'main' of https://github.com/Ranjeet6639/Krushi-Seva
+f0c3eef5 2026-11-13 feat(GoogleTranslate): add global Google Translate widget with fail-safe DOM handling
+c9eb0cfb 2026-11-10 Update README to remove Hindi language reference
+c5c998ec 2026-11-10 Refactor code structure for improved readability and maintainability
+048a54f3 2026-11-10 chore(fix-env): remove fix-env script as it is no longer needed
+32487ad7 2026-11-10 chore(gitignore): remove .gitignore file to streamline project structure
+9cf27cb4 2026-11-10 feat(TraderOffers): implement pagination for crop loading and add error handling for load more functionality
+e7e94f5f 2026-11-10 feat(BuyCrops): implement pagination for crop loading and enhance error handling
+9388b4c9 2026-11-10 feat(OffersReceived): improve offer status update handling and refresh offers list
+c7a71b9f 2026-11-10 feat(gitignore): update .gitignore to include log files and improve environment variable handling
+2f870a31 2026-11-10 Implement code changes to enhance functionality and improve performance
+d7ea2a57 2026-11-10 feat(sendEmail): add test environment handling to prevent sending emails during tests
+3719b998 2026-11-10 feat(socialAuthRoutes): replace console errors with logger for improved monitoring and error handling
+d2c768d3 2026-11-10 feat(recommendRoutes): replace console logs with logger for improved monitoring and error handling
+e5daae02 2026-11-10 feat(offer): implement pagination for farmer and trader offers, enforce finality on offer status changes
+014fe1ed 2026-11-10 feat(detectRoutes): replace console logs with logger for improved error handling and monitoring
+a2e09e04 2026-11-10 feat(user): add indexes for firebaseUid and resetPasswordToken for optimized lookups
+8d41c521 2026-11-10 feat(otpVerification): add indexes for optimized OTP lookups by mobile and role
+bb8baedf 2026-11-10 feat(offer): add indexes for optimized querying of offers
+db5bd184 2026-11-10 feat(crop): add indexes for optimized querying of crops
+5f4eac73 2026-11-10 feat(errorHandler): replace console error with logger for unhandled errors and improve documentation
+d9e601ff 2026-11-10 feat(crop): implement pagination and filtering for crop listings, update delete logic for offers
+e4df085f 2026-11-10 feat(auth): integrate logger for error handling and improve code comments
+d1d86fc5 2026-11-10 feat(db): replace console log with logger for MongoDB connection
+6d05ba31 2026-11-10 refactor(server): streamline server setup and enhance graceful shutdown process
+0cfc5419 2026-11-10 feat(app): enhance app setup with request logging and improved health check response
+db3375b8 2026-11-10 feat(env): update .env.example to disable demo OTP mode and add optional JWT settings
+df8dc136 2026-11-10 feat(package): update package.json to include test script and specify node engine version
+0c03841d 2026-11-10 feat(ci): add continuous integration workflow for backend and frontend
+423e3b32 2026-11-10 Implement code changes to enhance functionality and improve performance
+45cfc9bc 2026-11-10 feat(pagination): add pagination utility functions for handling query parameters
+e4b21e77 2026-11-10 feat(logger): implement a lightweight logging utility with different log levels
+27c99ace 2026-11-10 feat(requestLogger): add middleware to log request details excluding sensitive data
+89a2f596 2026-11-10 feat(validateEnv): add environment validation function to check required settings
+02d295a9 2026-11-10 feat(env): add environment configuration and validation logic
+74385a5d 2026-11-10 feat(cors): add CORS configuration with origin matching functionality
+01e24985 2026-11-09 feat(OffersReceived): replace text with emoji for back button
+41556163 2026-11-09 feat(App): remove analytics component and clean up routes feat(OffersReceived): update back button to include home icon
+56b83b21 2026-11-09 feat(traderRegister): add password validation and update password placeholder with hint
+db8a5d5e 2026-11-09 feat(resetPassword): integrate password validation rules and update placeholder text
+1730f7b6 2026-11-09 feat(register): implement password validation and update placeholder with hint
+fffb2557 2026-11-09 docs(otpVerification): update comments for email and OTP field clarification
+b4d65dca 2026-11-09 refactor(offer): enhance offer submission validation and streamline code
+c4539382 2026-11-09 refactor(crop): streamline crop listing validation and ensure mobile verification
+25612942 2026-11-09 feat(auth): add password validation rules for registration and reset
+1a761d20 2026-11-09 fix(api): prevent automatic logout on failed login/OTP calls by handling 401 status appropriately
+197bbad7 2026-11-09 feat(auth): enhance password validation with custom rules for improved security
+f5d84fdf 2026-11-09 refactor(auth): streamline requireAuth function for improved clarity and error handling
+bd7875b9 2026-11-09 fix(docs): correct comments in userRoutes.js for clarity
+efa34fdd 2026-11-09 feat(user): implement mobile number verification with OTP during profile update
+c0c10f91 2026-11-09 feat(auth): enhance OTP handling and password reset flow with improved security and user experience
+da75aa94 2026-11-09 feat(html): add escapeHtml function to sanitize user input for HTML emails
+dc1f1e58 2026-11-09 feat(password): add password validation rules for registration and reset
+eb7dc08e 2026-11-09 feat(user): add utility functions for mobile normalization and social login handling
+6259e10e 2026-11-09 fix(user): add hasPassword and tokenVersion fields to user schema
+02dea018 2026-11-09 fix(auth): add rate limiting and validation to social login route
+7acba7f6 2026-11-08 fix(support): update email support contact to krushiseva.contact@gmail.com
+820d6c08 2026-11-08 fix(layout): improve code formatting and reorder Trader ID display in TraderDashboard
+7b996ae1 2026-11-08 fix(styles): change logout button text color from white to black
+e9e55972 2026-11-08 feat(dependencies): add express-rate-limit, helmet, and zod to package.json
+58ab4cf2 2026-11-08 chore: update nodemailer to version 10.4.0 in package.json
+a1c7577b 2026-11-08 feat(app): initialize Express app with middleware, routes, and health check endpoint
+c9d208ec 2026-11-08 feat(validators): add Zod schemas for user registration, login, and crop recommendations
+98942bc6 2026-11-08 feat(routes): enhance recommendation endpoint with authentication, rate limiting, and input validation
+ff693eba 2026-11-08 feat(routes): refactor image upload handling with authentication and rate limiting
+19e56427 2026-11-08 feat(validate): add validation middleware using Zod schema for request body
+f87ac10d 2026-11-08 feat(rateLimiters): implement rate limiting middleware for various endpoints
+6180d475 2026-11-08 feat(errorHandler): add centralized error handling middleware
+3b808539 2026-11-08 fix(env): enable ALLOW_DEV_OTP for local development and testing
+c2d6c329 2026-11-08 fix(env): set ALLOW_DEV_OTP to false for production readiness
+2c384b33 2026-11-08 fix(env): add comments for DEMO OTP mode and ensure ALLOW_DEV_OTP is set to true
+85b0d9f7 2026-11-08 fix(traderRegister): update email requirement for OTP and improve demo OTP message
+c6a3f208 2026-11-08 fix(register): update OTP email requirement message and improve demo OTP display
+86b4508b 2026-11-08 fix(auth): update demo OTP mode behavior and improve related comments
+3aaff2de 2026-11-08 fix(env): remove redundant ALLOW_DEV_OTP entry and ensure JWT_SECRET is correctly formatted
+8f1fba09 2026-11-08 Stop tracking backend/node_modules
+d6b1cc8a 2026-11-08 feat(requireAuth): add server-side role check functionality
+df69e267 2026-11-08 fix(.gitignore): correct node_modules entry and ensure serviceAccountKey.json is ignored
+b99ef1cf 2026-11-08 feat(cloudinary): implement image upload restrictions and validation for supported formats
+2f56be47 2026-11-08 feat(ListCrop): simplify form data submission by removing redundant farmer identity fields
+6c035c8b 2026-11-08 fix(cropController): correct comments for clarity and consistency
+62f142c4 2026-11-08 feat(TraderOffers): streamline offer submission by removing redundant trader details and reveal farmer contact upon offer acceptance
+6a1b9f84 2026-11-08 feat(BuyCrops): update farmer details display to show village instead of mobile and add information about mobile number sharing
+4a167442 2026-11-08 feat(offerRoutes): enhance offer submission and retrieval with validation and role checks
+5dcc4fc3 2026-11-08 feat(cropController): enhance crop listing and management with validation and role checks
+76cdaec7 2026-11-08 feat(cropRoutes): enhance crop routes by adding role-based access control for farmers and traders
+b1cc5456 2026-11-08 feat(traderRegister): enhance OTP functionality by including email validation and sending to email
+907a3061 2026-11-08 feat(register): enhance OTP functionality by including email validation and sending
+6e2cdce6 2026-11-08 fix(env): add ALLOW_DEV_OTP variable to configuration
+b9bc5de0 2026-11-08 feat(otpVerification): add email field to OTP verification schema
+bb136b04 2026-11-08 feat(auth): enhance OTP handling by adding email verification and cooldown mechanism
+d7265284 2026-11-03 feat(recommendRoutes): enhance model selection and improve error handling
+9c1dd0dc 2026-10-28 Merge branch 'main' of https://github.com/Ranjeet6639/Krushi-Seva
+0668a8b2 2026-10-28 fix: update developer name to full name in README
+7776f808 2026-09-23 Merge pull request #2 from Ranjeet6639/vercel/install-and-configure-vercel-w-5gyeok
+05710924 2026-09-22 Install and configure Vercel Web Analytics
+2d958b51 2026-09-23 feat(recommendRoutes): update model selection to use nvidia/nemotron-3-super-120b-a12b:free
+3b59687c 2026-09-23 feat(recommendRoutes): simplify model selection by using only the openrouter/free model
+efa38af4 2026-07-19 feat(recommend and detect): refactor recommendation and detect logic to use callOpenRouter function and improve error handling
+0d31f65c 2026-07-03 feat: add XOAuth2 support for Gmail access token generation
+87b26f12 2026-07-03 feat(email): switch from Resend to nodemailer for email sending functionality
+0160b4a5 2026-07-03 feat: add selderee library for CSS selector decision tree
+47acb1cf 2026-07-03 feat(server): add DNS configuration for IPv4 preference
+20932f75 2026-07-03 feat(email): update email transporter configuration for improved reliability
+a90aca67 2026-07-03 feat(auth): enhance forgot password flow with user-specific messaging and error logging
+db9a2c11 2026-07-02 feat(auth): implement password reset functionality
+33d834ac 2026-06-30 Remove conditional check for devOtp in sendOtp response
+3fd1b600 2026-06-29 Add script to collapse multi-line FIREBASE_SERVICE_ACCOUNT_KEY in .env and update firebaseAdmin.js to handle missing key
+434fff78 2026-06-29 Implement OTP SMS sending functionality using Fast2SMS API
+61c2da54 2026-06-29 Add SMS functionality for OTP delivery in sendOtp function
+d268d873 2026-06-29 Update README.md to remove placeholder text from service URLs
+64234a3c 2026-06-09 Merge branch 'main' of https://github.com/Ranjeet6639/Krushi-Seva
+334739e3 2026-06-09 Remove frontend README.md file
+1bf26565 2026-06-09 Create README.md for Krushi Seva project
+6880d34e 2026-06-09 Update README.md to enhance project description, features, and setup instructions
+00763f4f 2026-06-09 Remove redundant shortcut icon link from index.html
+80c5dd10 2026-06-09 Refactor code structure for improved readability and maintainability
+b2b75235 2026-06-09 Replace Krushi Seva logo with new image and update favicon references
+64e6a3cd 2026-06-09 Replace favicon with Krushi Seva logo and update references
+6654456c 2026-06-09 Update favicon and title to use Krushi Seva branding; add logo assets
+3e4a830b 2026-06-09 Update favicon link to use Krushi Seva logo
+66a2661c 2026-06-09 Add Krushi Seva logo and remove unused vite.svg file
+53fb7cde 2026-06-09 Add Vercel configuration for URL rewrites to serve index.html
+63705ddb 2026-06-09 Update crop image placeholder to improve user experience
+13d5c712 2026-06-09 Refactor Firebase Admin integration to use modular imports and improve code structure
+d9fa772d 2026-06-09 Refactor Firebase Admin configuration to use modular imports and improve code clarity
+e87f6368 2026-06-09 Remove multer-storage-cloudinary package and its dependencies
+bef0e290 2026-06-09 Remove multer-storage-cloudinary
+b1280666 2026-06-09 Refactor image upload process to use Cloudinary streams and update placeholder images in crop listings
+064184da 2026-06-09 chore: update multer-storage-cloudinary to version 4.0.0
+2b9e21b7 2026-06-09 Refactor Cloudinary configuration for improved clarity and consistency
+64fc3eed 2026-06-09 Fix Cloudinary ESM import
+52031b16 2026-06-09 updated the crop image store to cloudinary api
+321ddbdf 2026-06-09 Refactor TraderDashboard component for improved layout and mobile responsiveness
+14fb5fda 2026-06-09 Refactor FarmerDashboard component styles for improved layout and mobile responsiveness
+8c938390 2026-06-09 Refactor WhatToGrow component styles for improved layout and mobile responsiveness
+5091c694 2026-06-09 Refactor OffersReceived component for improved layout and mobile responsiveness
+179eea02 2026-06-09 Refactor SellMyHarvest component styles for improved mobile layout and responsiveness
+20692124 2026-06-09 Refactor SellMyHarvest and SickCrop components for improved layout and responsiveness
+8a062843 2026-06-09 Refactor back button styles in SickCrop component for improved layout and responsiveness
+e5f46fb8 2026-06-09 Reposition back button in SellMyHarvest component for improved layout
+be34dbf0 2026-06-09 Enhance SellMyHarvest component with mobile-friendly 3-dot menu and responsive sidebar
+c34798fb 2026-06-09 Refactor SellMyHarvest component header to separate back button into a mobile-specific row
+bad8c7d9 2026-06-09 Add back button row in SickCrop component and adjust styles in SickCrop.css
+f1042a05 2026-06-09 Implement responsive design adjustments in SickCrop.css
+9e5660ed 2026-06-09 Implement responsive design adjustments in App.css and SickCrop.css
+ac75fdea 2026-06-09 Implement responsive design adjustments in SickCrop.css
+5992a5c0 2026-06-09 Implement responsive design adjustments in FarmerDashboard.css
+9f22398b 2026-06-09 Implement responsive design adjustments in WhatToGrow.css
+a7c98b01 2026-06-09 Implement responsive design adjustments for footer in App.css
+d1446ba7 2026-06-09 Implement responsive design adjustments in SickCrop.css
+24c1b51d 2026-06-09 Implement responsive design adjustments in App.css
+db4257b9 2026-06-09 Implement responsive design for FarmerDashboard
+d847335f 2026-06-09 Implement responsive design for TraderDashboard
+f28bef1a 2026-06-09 Implement responsive design for SellMyHarvest page
+7e319f1c 2026-06-09 Add node_module to .gitignore
+0e87289f 2026-06-09 Switch to nvidia nemotron VL free model
+a019301e 2026-06-09 Switch to gemma-4-31b free model with image support
+f68a0e8c 2026-06-09 Switch to gemma-4-31b free model with image support
+7735e6d9 2026-06-09 Switch to gemma-4-31b free model with image support
+9a028ce6 2026-06-09 Switch to openrouter/free model router
+82184546 2026-06-09 Fix detect route - memory storage and max_tokens limit
+cb5bac1d 2026-06-09 Update OpenRouter model to gemini-3.1-flash-lite
+bceb4753 2026-06-09 Fix OpenRouter model name
+2058ed30 2026-06-09 Fix detect route to use memory storage
+5771e6ee 2026-06-09 Update frontend gitignore
+9a228b65 2026-06-09 Remove frontend node_modules from tracking
+7a8193a4 2026-06-08 .
+6470d95a 2026-06-08 .
+c5ca0902 2026-06-08 Remove node_modules, dist, and .env from tracking
+e00edbec 2026-06-08 feat: Add .env file for frontend configuration
+9f024766 2026-06-08 Fix Firebase Admin to use env var instead of file
+ab383fc4 2026-06-08 Remove frontend .env from git tracking
+3afedcb9 2026-06-08 Remove .env from git tracking
+93a53455 2026-05-21 feat: Add offers feature for farmers and traders
+4d94b3af 2026-05-21 fix(styles): adjust padding for top controls and new crop button for better layout
+d6d58dc7 2026-05-20 feat(profile): add user profile editing functionality and integrate OTP verification
+fb591057 2026-05-19 feat(auth): export buildUserResponse function and update social login to return all user fields
+4cd6e334 2026-05-19 feat: add Firebase social login (Google, Microsoft, Apple, Phone) and AI features
+f1f64664 2026-05-19 feat: add Firebase social login (Google, Microsoft, Apple, Phone) and AI features
+17333e44 2026-05-17 feat: Integrate Google Generative AI SDK and enhance crop disease detection and recommendation features
+905ecb22 2026-05-17 feat(upload): add new image file for crop data
+27c78035 2026-05-17 feat(cropController): remove debug log for farmerId in getFarmerCrops function feat(upload): add new crop image file for uploads
+8a4d99c4 2026-05-17 .
+c74cf361 2026-05-16 feat(auth): enhance OTP verification with attempt tracking and error responses
+965107bb 2026-05-16 feat(FarmerDashboard): refactor useEffect calls, update crop listings, and fix navigation route
+2f2d07ad 2026-05-16 feat(cropController): enhance deleteCrop function with ownership check and error handling feat(FarmerDashboard): integrate API to fetch farmer's crops and improve UI for active listings
+fafed39e 2026-05-16 feat(routes): add detect and recommend routes for crop disease detection and recommendations
+210c73a6 2026-05-16 feat(WhatToGrow): refactor API integration to use centralized api.js and improve error handling
+0c89a3cb 2026-05-16 feat(SickCrop): integrate API for disease detection and improve error handling during image upload
+eb6c54ea 2026-05-16 feat(SellMyHarvest): update image source to use dynamic BASE_URL and add error handling for image loading
+5ea09d48 2026-05-16 feat(BuyCrops): implement API integration for fetching crops and enhance loading/error states
+8258becb 2026-05-16 refactor(cropRoutes): simplify post route definition for listing crops
+bd13ca5c 2026-05-16 feat(auth): store JWT token in local storage after successful login
+6a2a7c78 2026-05-15 feat: add new crop image to uploads directory
+adeeaa3c 2026-05-15 chore: remove unused image files from uploads directory
+b9dcdd40 2026-05-15 feat: add new crop images and optimize image rendering in BuyCrops component
+10c2acc7 2026-05-15 feat: implement JWT authentication and update crop listing functionality
+263d930e 2026-05-15 feat(auth): implement JWT authentication for user login
+80a2a3f1 2026-05-14 Remove Trader-related components and styles for a cleaner codebase
+d411b27c 2026-05-14 feat: add routes for TraderProfile and BuyCrops pages
+5939c642 2026-05-14 feat: add image upload for crop listing
+fdeb4bae 2026-05-14 feat: add multer for image upload in crop listing
+c102450a 2026-05-13 Fetch crops from API instead of local storage on component mount
+2b2187a2 2026-05-13 Implement crop deletion via API and update local state
+b5fb9ffd 2026-05-13 Fetch crops based on current user and streamline user data retrieval
+3ddae7cf 2026-05-13 Refactor crop submission to use API and improve error handling
+db55c363 2026-05-13 Add crop routes integration in server setup
+54a30322 2026-05-13 Add crop routes for managing crop-related operations
+c3f706f2 2026-05-13 Add crop controller with CRUD operations for managing crops
+e5bb295e 2026-05-13 Add Crop model schema for managing crop data
+a5d6925c 2026-03-31 Connect Backend and make Frontend and Backend individual files for both
+af8cadbc 2026-03-20 Add form validation and error handling to WhatToGrow component
+93e675aa 2026-03-20 Add TraderLogout functionality and styles, including logout confirmation
+708a7140 2026-03-20 Add back button functionality and styles to SellMyHarvest and SickCrop pages
+cffdba60 2026-03-20 Remove specific class names from icon elements in Farmer and Trader cards
+4a86de31 2026-03-20 Add social login logos for Apple, Google, and Microsoft in Farmer Login and TraderLogin pages
+b73d1073 2026-03-19 inserted ai recommentation slide in what to grow page
+2d44f3ed 2026-03-18 Trader profile include in trader dashboard and split the pages btw buy crop  and trader profile
+960030ee 2026-03-18 Created buy crop page and also linked the farmer dashboard to trader dashboard
+8d31501c 2026-03-17 created the trader dashboard and debug the css issue of trader and farmer dashboard
+2bfe9b6d 2026-03-17 .
+4c90c3c5 2026-03-17 inserted authentication in farmer register page
+8525187f 2026-03-17 Trader register page created
+332c867b 2026-03-17 .
+21c04c5c 2026-03-17 added the validation in farmer login page
+91f30497 2026-03-17 Trader Login page created
+f3574d0d 2026-03-16 Created what to grow page in farmer dashboard
+ee1fab28 2026-03-16 .
+d27045ec 2026-03-16 header added in sell page
+32e24273 2026-03-16 Created sell page for farmer and inserted list-crop and offer-received in sell page
+46d8ca69 2026-03-15 created sick crop page in farmer dashboard
+0efe9e21 2026-03-15 inserted logout page in farmer dashboard
+73acb497 2026-03-13 Created farmer dashboard and logout page
+be1af4bc 2026-03-13 Redirect pages between login and register page and blur transition
+2e986a31 2026-03-11 Create register form for farmers
+ddb6fd00 2026-03-11 Created login page for farmers
+282a88dd 2026-03-11 generated tel-link in help section
+e4805801 2026-03-10 create pages and deploy it in project
+81f1189e 2026-03-10 Created a Web page of Krushi Mitra
