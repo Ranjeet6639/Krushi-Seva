@@ -1,6 +1,8 @@
 {
   "name": "krushi-seva-backend",
   "version": "1.0.0",
+  "author": "Ranjeet Dharmendra Shinde",
+  "license": "UNLICENSED",
   "private": true,
   "type": "module",
   "scripts": {

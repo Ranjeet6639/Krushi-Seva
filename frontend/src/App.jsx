@@ -1,3 +1,10 @@
+/*
+ * Krushi Seva - Digital AgriTech Platform
+ * Copyright (c) 2026 Ranjeet Dharmendra Shinde. All rights reserved.
+ * Proprietary software. Unauthorized copying, use or distribution is prohibited.
+ * See the LICENSE file in the project root.
+ */
+
 import "./App.css";
 import { BrowserRouter as Router, Routes, Route, Link } from "react-router-dom";
 import ProtectedRoute from "./components/ProtectedRoute";
@@ -152,7 +159,7 @@ function App() {
       
 
       <footer className="footer">
-        <p>© 2026 Krushi Seva Digital Platform</p>
+        <p>© 2026 Ranjeet Dharmendra Shinde. All rights reserved.</p>
         <div className="footer-links">
           <Link to="/privacy">Privacy</Link>
           <Link to="/terms">Terms</Link>
